@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: farm_frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    restart: always
+    depends_on:
+      - api
+
+  api:
+    build: .
+    container_name: farm_api
+    env_file:
+      - .env
+    depends_on:
+      - db
+    ports:
+      - "8001:8001"
+    restart: always
+
+  db:
+    image: mysql:8.0
+    container_name: farm_mysql
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: farm_phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  mysql_data:

@@ -1,0 +1,8 @@
+{
+  "appId": "com.farmmanager.app",
+  "appName": "إدارة المزرعة",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "https"
+  }
+}
